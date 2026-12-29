@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apps — БагФикс.ру (ЛР №8)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Первый экран -->
+  <header class="hero" id="heroBlock">
+    <div class="container">
+      <a href="#" class="logo">
+        <img src="img/logo.png" alt="Apps">
+      </a>
+
+      <div class="hero-content">
+        <div class="hero-text">
+          <h1>Мы Вам поможем,<br>даже если Вы этого не хотите!</h1>
+          <p>
+            Наша компания сама создаст для Вас дизайн, нарисует картинки и напишет код.
+            Вам останется только оплатить счета! 😀
+          </p>
+          <div class="hero-actions">
+            <a href="#callback" class="btn-primary">Готов заказать...</a>
+            <button type="button" class="btn-secondary" id="toggleHeroStyleBtn">Сменить стиль шапки</button>
+          </div>
+        </div>
+
+        <div class="hero-image">
+          <img src="img/header-img.png" alt="Интерфейс мобильного приложения">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Блок преимуществ / услуг -->
+  <section class="features" id="featuresBlock">
+    <div class="container">
+      <h2 class="features-title">
+        <span>Что Вам необходимо?</span>
+        <img src="img/f6.png" alt="">
+      </h2>
+
+      <div class="features-row">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <img src="img/f3.png" alt="Что-то важное">
+          </div>
+          <h3>Что-то важное!</h3>
+          <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <img src="img/f4.png" alt="А может быть это?">
+          </div>
+          <h3>А может быть это?</h3>
+          <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <img src="img/f5.png" alt="Возможно, и это тоже!!!">
+          </div>
+          <h3>Возможно, и это тоже!!!</h3>
+          <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit</p>
+        </div>
+      </div>
+
+      <button type="button" class="btn-outline" id="toggleFeaturesBtn">Скрыть/показать карточки</button>
+    </div>
+  </section>
+
+  <!-- Форма обратного звонка (HTML5-валидация) -->
+  <section class="callback" id="callback">
+    <div class="container">
+      <h2>Форма заказа обратного звонка</h2>
+
+      <form class="callback-form" action="#" method="post">
+        <input
+          type="text"
+          name="name"
+          placeholder="Ваше имя (не 'admin123')"
+          required
+          minlength="2"
+          maxlength="40"
+        >
+        <input
+          type="email"
+          name="email"
+          placeholder="E-mail (рабочий, не info@mail.ru)"
+          required
+        >
+        <input
+          type="tel"
+          name="phone"
+          placeholder="Телефон (мы не спамим, честно!)"
+          required
+          pattern="[\+]?[0-9\s\-\(\)]{7,18}"
+          title="Введите номер телефона (от 7 цифр)"
+        >
+        <textarea
+          name="message"
+          placeholder="Расскажите о вашей IT-боли: Excel, бумажки, хаос?"
+          required
+          minlength="5"
+        ></textarea>
+        <button type="submit" class="btn-submit">Спасите мой бизнес!</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Вторая форма (валидация на чистом JS) -->
+  <section class="subscribe" id="subscribe">
+    <div class="container">
+      <h2>Подписка на IT-дайджест и аудит</h2>
+
+      <form class="subscribe-form" id="jsForm" novalidate>
+        <div class="field-group">
+          <input type="text" id="subName" name="subName" placeholder="Ваше имя (минимум 2 символа)">
+          <small class="error-msg" id="errName"></small>
+        </div>
+
+        <div class="field-group">
+          <input type="email" id="subEmail" name="subEmail" placeholder="Ваш e-mail">
+          <small class="error-msg" id="errEmail"></small>
+        </div>
+
+        <div class="field-group">
+          <input type="number" id="subTeam" name="subTeam" placeholder="Размер команды (от 1 до 500)" min="1" max="500">
+          <small class="error-msg" id="errTeam"></small>
+        </div>
+
+        <div class="field-group">
+          <select id="subPlan" name="subPlan">
+            <option value="">Выберите тариф...</option>
+            <option value="Старт">Старт</option>
+            <option value="Бизнес">Бизнес</option>
+            <option value="Энтерпрайз">Энтерпрайз</option>
+          </select>
+          <small class="error-msg" id="errPlan"></small>
+        </div>
+
+        <button type="submit" class="btn-submit">Отправить и показать данные</button>
+      </form>
+
+      <div class="form-result" id="formResult" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- Подвал -->
+  <footer class="footer">
+    <div class="container">
+      <p>© Все на этом сайте защищено</p>
+      <p>БагФикс.ру – Чиним то, что другие сломали (и то, что сломали сами)</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
